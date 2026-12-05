@@ -1,0 +1,9 @@
+RCO-EFX1000 TEST004G - FAST BPM / FULL LOCAL
+Extrae todo a una carpeta nueva y ejecuta START_RCO_LOCAL.bat.
+El servidor local no requiere que el router anterior este cerrado para abrir la web.
+Si el router anterior controla el audio, cierra ese router con EXIT / RESTORE antes de conectar APP AUDIO.
+El router de esta version cierra al cerrar la pestana local: restaura el audio, libera el puerto y termina el proceso. Si se pierde el navegador sin aviso, watchdog de hasta 100 segundos desde el ultimo latido (120 s si la pagina nunca inicia).
+Si la restauracion falla, conserva el respaldo en LOCALAPPDATA/RCO-SilentRouter y escribe restore-error.log. Reabre el router y usa RESTORE ORIGINAL.
+CONNECT APP AUDIO -> comparte ventana -> selecciona misma app y destino silencioso -> CONFIRM WEB ROUTE. DISCONNECT restaura la salida sin cerrar la efectera.
+AUTO BPM: deteccion progresiva, octava estable, 1/2, 1x, 2x y RE-SCAN BPM. DSP y MIDI sin cambios respecto de TEST004F.
+START_RCO_DEBUG.bat: diagnostico de inicio. Validar cierre y audio en Windows real.
